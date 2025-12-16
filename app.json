@@ -1,0 +1,101 @@
+{
+  "expo": {
+    "name": "Decart",
+    "slug": "decart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "decart",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ai.decart.decart-example-app",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bitcode": false,
+      "icon": "./assets/images/Icon.icon"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/foreground-image.png",
+        "monochromeImage": "./assets/images/foreground-image.png",
+        "backgroundColor": "#0037FF"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "ai.decart.decart_example_app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.WAKE_LOCK",
+        "android.permission.BLUETOOTH",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_MEDIA_VIDEO",
+        "android.permission.READ_MEDIA_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-audio",
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/decart-logo.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#000000"
+        }
+      ],
+      "@config-plugins/react-native-webrtc",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Enable camera access to create AI-transformed videos with real-time effects.",
+          "microphonePermission": "Enable microphone access to record audio for your AI videos.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-video",
+        {
+          "allowsPictureInPicturePlayback": false,
+          "supportsPictureInPicture": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Enable photo library access to save your AI-transformed videos.",
+          "savePhotosPermission": "Enable photo library access to save your AI videos.",
+          "preventAutomaticLimitedAccessAlert": true
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Satoshi/Satoshi-Regular.otf",
+            "./assets/fonts/Satoshi/Satoshi-Medium.otf",
+            "./assets/fonts/Satoshi/Satoshi-Bold.otf",
+            "./assets/fonts/Satoshi/Satoshi-BoldItalic.otf"
+          ]
+        }
+      ],
+      "expo-localization",
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "formatter": { "lineWidth": 120, "indentStyle": "space" },
+  "linter": {
+    "rules": {
+      "recommended": false,
+      "correctness": {
+        "noChildrenProp": "error",
+        "noEmptyCharacterClassInRegex": "warn",
+        "noEmptyPattern": "warn",
+        "noUndeclaredVariables": "error",
+        "noUnreachable": "warn",
+        "noUnusedLabels": "warn",
+        "noUnusedVariables": "warn",
+        "useExhaustiveDependencies": "warn",
+        "useHookAtTopLevel": "error",
+        "useIsNan": "error",
+        "useJsxKeyInIterable": "error",
+        "useValidTypeof": "error"
+      },
+      "security": { "noDangerouslySetInnerHtmlWithChildren": "error" },
+      "style": { "useImportType": "off" },
+      "suspicious": {
+        "noCommentText": "error",
+        "noDoubleEquals": "warn",
+        "noDuplicateCase": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateJsxProps": "error",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateParameters": "error",
+        "noRedeclare": "warn",
+        "noUnsafeNegation": "warn",
+        "noVar": "error",
+        "noWith": "warn"
+      }
+    },
+    "includes": ["**", "!android/app/build", "!dist/*"]
+  },
+  "javascript": {
+    "globals": ["__DEV__"]
+  },
+  "overrides": [
+    { "includes": ["**/*.d.ts"], "linter": { "rules": {} } },
+    { "includes": ["**/metro.config.js"], "javascript": { "globals": ["exports"] } },
+    {
+      "includes": ["**/*.ts", "**/*.tsx", "**/*.d.ts"],
+      "javascript": { "globals": [] },
+      "linter": {
+        "rules": {
+          "complexity": { "noUselessConstructor": "warn" },
+          "correctness": { "noUndeclaredVariables": "off", "noUnusedVariables": "warn" },
+          "style": {
+            "useConsistentArrayType": { "level": "warn", "options": { "syntax": "shorthand" } }
+          },
+          "suspicious": { "noDuplicateClassMembers": "error", "noExtraNonNullAssertion": "warn", "noRedeclare": "warn" }
+        }
+      }
+    }
+  ],
+  "assist": {
+    "enabled": null,
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [["react", "react-native", "react-native-unistyles", "react-native-reanimated", "expo"]]
+          }
+        }
+      }
+    }
+  }
+}
