@@ -1,4 +1,4 @@
-export const mirageSkinList = [
+export const lucyRestyleSkinList = [
   {
     title: "Snowland",
     thumbnail: require("@/assets/skin-images/snowland.jpg"),
@@ -452,7 +452,7 @@ export const mirageSkinList = [
     thumbnail: require("@/assets/skin-images/dubai-skyline.jpg"),
     prompt:
       "Real-world scene depicting a Dubai desert landscape with a focus on modern skyscrapers in the distance. The lighting is bright and harsh, typical of a sunny desert climate, creating strong contrasts and defined shadows. The color palette features warm sandy tones alongside the cool glass and steel of the skyscrapers, emphasizing the juxtaposition of natural and urban elements. The overall visual aesthetic conveys a sense of vastness and modernity within a desert biome.",
-    sound: "Desert-Mirage.mp3",
+    sound: "Desert-Lucy.mp3",
   },
   {
     title: "Cold AF",

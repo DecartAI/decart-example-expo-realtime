@@ -1,6 +1,6 @@
 import type { ImageSourcePropType } from "react-native";
+import { lucyRestyleSkinList } from "./lucy-restyle-skin-list";
 import { lucySkinList } from "./lucy-skin-list";
-import { mirageSkinList } from "./mirage-skin-list";
 
 export interface Skin {
   title: string;
@@ -11,8 +11,8 @@ export interface Skin {
 }
 
 export const getSkinList = (modelName: string): Skin[] => {
-  if (modelName === "mirage_v2") {
-    return mirageSkinList;
+  if (modelName === "lucy-restyle-2") {
+    return lucyRestyleSkinList;
   }
   return lucySkinList;
 };

@@ -33,11 +33,11 @@ interface ModelSelectorProps {
 export function ModelSelector(props: ModelSelectorProps) {
   const { currentModel, onModelChange } = props;
 
-  const isRestyleActive = currentModel === "mirage_v2";
+  const isRestyleActive = currentModel === "lucy-restyle-2";
   const slideProgress = useSharedValue(isRestyleActive ? 0 : 1);
   const scaleValue = useSharedValue(1);
 
-  const isRestyleActiveValue = useDerivedValue(() => (currentModel === "mirage_v2" ? 0 : 1), [currentModel]);
+  const isRestyleActiveValue = useDerivedValue(() => (currentModel === "lucy-restyle-2" ? 0 : 1), [currentModel]);
 
   useAnimatedReaction(
     () => isRestyleActiveValue.value,
@@ -46,12 +46,12 @@ export function ModelSelector(props: ModelSelectorProps) {
     },
   );
 
-  const handleTabPress = (modelName: "mirage_v2" | "lucy_v2v_720p_rt") => {
+  const handleTabPress = (modelName: "lucy-restyle-2" | "lucy-latest") => {
     if (currentModel === modelName) return;
 
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
 
-    const targetProgress = modelName === "mirage_v2" ? 0 : 1;
+    const targetProgress = modelName === "lucy-restyle-2" ? 0 : 1;
     slideProgress.value = withSpring(targetProgress, SPRING_CONFIG);
 
     scaleValue.value = withSpring(0.95, { damping: 25, stiffness: 400 }, () => {
@@ -78,7 +78,7 @@ export function ModelSelector(props: ModelSelectorProps) {
 
           <TouchableOpacity
             style={styles.tab}
-            onPress={() => handleTabPress("mirage_v2")}
+            onPress={() => handleTabPress("lucy-restyle-2")}
             activeOpacity={0.7}
             accessibilityRole="tab"
             accessibilityLabel="Restyle mode"
@@ -89,7 +89,7 @@ export function ModelSelector(props: ModelSelectorProps) {
 
           <TouchableOpacity
             style={styles.tab}
-            onPress={() => handleTabPress("lucy_v2v_720p_rt")}
+            onPress={() => handleTabPress("lucy-latest")}
             activeOpacity={0.7}
             accessibilityRole="tab"
             accessibilityLabel="Edit mode"

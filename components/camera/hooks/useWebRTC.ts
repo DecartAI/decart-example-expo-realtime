@@ -45,6 +45,7 @@ export function useWebRTC({ model, facingMode }: { model: ModelDefinition; facin
             customizeOffer: (offer: RTCSessionDescriptionInit) => {
               forceCodecInSDP(offer, "VP8");
             },
+            mirror: facingMode === "user",
           },
         );
       } catch (error) {
@@ -78,10 +79,8 @@ export function useWebRTC({ model, facingMode }: { model: ModelDefinition; facin
     await initializeWebRTC({ model, facingMode });
   }, [localMediaStream, facingMode]);
 
-  const switchCamera = useCallback((facingMode: "user" | "environment") => {
-    if (realtimeClientRef.current) {
-      realtimeClientRef.current.setMirror(facingMode === "user");
-    }
+  const switchCamera = useCallback((_facingMode: "user" | "environment") => {
+    void _facingMode;
   }, []);
 
   return {

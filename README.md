@@ -8,7 +8,7 @@ https://github.com/user-attachments/assets/04be2730-c9ff-4443-9586-5e03ce09ec35
 
 ## Features
 
-- **Video Restyling (Mirage)** - Transform your camera feed into different artistic styles (anime, cyberpunk, Pixar-style, and 90+ more)
+- **Video Restyling (Lucy Restyle)** - Transform your camera feed into different artistic styles (anime, cyberpunk, Pixar-style, and 90+ more)
 - **Video Editing (Lucy)** - Make real-time edits to your appearance (change outfits, add accessories, transform into characters)
 - **Multiple View Modes** - Switch between transformed-only, picture-in-picture, vertical split, and horizontal split views
 - **Front/Back Camera** - Switch between cameras on the fly
@@ -69,13 +69,13 @@ The app uses Decart's Realtime SDK to:
 Key integration points:
 
 - `useWebRTC.ts` - Establishes the WebRTC connection using `@decartai/sdk`
-- `mirage-skin-list.ts` / `lucy-skin-list.ts` - Style definitions with prompts
+- `lucy-restyle-skin-list.ts` / `lucy-skin-list.ts` - Style definitions with prompts
 - `Camera.tsx` - Orchestrates the camera, styles, and model switching
 
 ## Models
 
-- **Mirage v2** (`mirage_v2`) - Video restyling that transforms the entire scene
-- **Lucy v2v** (`lucy_v2v_720p_rt`) - Video editing that modifies specific elements
+- **Lucy Restyle 2** (`lucy-restyle-2`) - Video restyling that transforms the entire scene
+- **Lucy Latest** (`lucy-latest`) - Video editing that modifies specific elements
 
 ## Resources
 

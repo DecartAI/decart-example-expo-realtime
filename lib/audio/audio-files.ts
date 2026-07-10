@@ -44,7 +44,7 @@ export const AUDIO_ASSETS = {
   "Campfire-Glow.mp3": require("../../assets/music/Campfire-Glow.mp3"),
   "Sands-of-Time.mp3": require("../../assets/music/Sands-of-Time.mp3"),
   "Echoes-in-the-Void.mp3": require("../../assets/music/Echoes-in-the-Void.mp3"),
-  "Desert-Mirage.mp3": require("../../assets/music/Desert-Mirage.mp3"),
+  "Desert-Lucy.mp3": require("../../assets/music/Desert-Lucy.mp3"),
   "Winter-Whispers.mp3": require("../../assets/music/Winter-Whispers.mp3"),
   "Clockwork-Serenade.mp3": require("../../assets/music/Clockwork-Serenade.mp3"),
   "Velvet-and-Gold.mp3": require("../../assets/music/Velvet-and-Gold.mp3"),

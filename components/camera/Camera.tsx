@@ -6,20 +6,20 @@ import { type ModelDefinition, models } from "@decartai/sdk";
 import { getSkinList } from "@/lib/skins/get-skin-list";
 import { useSkin } from "@/lib/skins/use-skin";
 import type { ViewMode } from "../../lib/recording/types";
+import type { FacingMode } from "./Camera.types";
+import { useCameraOnboarding } from "./hooks/useCameraOnboarding";
+import { useSwitchFacingMode } from "./hooks/useSwitchFacingMode";
+import { useWebRTC } from "./hooks/useWebRTC";
 import { CameraActionButtons } from "./ui/CameraActionButtons";
 import { CameraOnboarding } from "./ui/CameraOnboarding";
 import { ModelSelector } from "./ui/ModelSelector";
 import { StyleCarousel } from "./ui/style-carousel/StyleCarousel";
 import { VideoRenderer } from "./ui/VideoRenderer";
-import type { FacingMode } from "./Camera.types";
-import { useCameraOnboarding } from "./hooks/useCameraOnboarding";
-import { useSwitchFacingMode } from "./hooks/useSwitchFacingMode";
-import { useWebRTC } from "./hooks/useWebRTC";
 
 export default function Camera() {
   const [facingMode, setFacingMode] = useState<FacingMode>("environment");
   const [viewMode, setViewMode] = useState<ViewMode>("transformed");
-  const [model, setModel] = useState<ModelDefinition>(models.realtime("mirage_v2"));
+  const [model, setModel] = useState<ModelDefinition>(models.realtime("lucy-restyle-2"));
 
   const appStateRef = useRef(AppState.currentState);
   const isInitialMount = useRef(true);
@@ -72,7 +72,7 @@ export default function Camera() {
 
   const switchModel = useCallback(
     async (newModel: ModelDefinition) => {
-      if (newModel.name === "lucy_v2v_720p_rt") {
+      if (newModel.name === "lucy-latest") {
         await switchFacingMode("user", newModel);
       }
 
