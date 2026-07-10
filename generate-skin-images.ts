@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-// import { mirageSkinList as skinList } from "./lib/skins/mirage-skin-list";
+// import { lucyRestyleSkinList as skinList } from "./lib/skins/lucy-restyle-skin-list";
 import { lucySkinList as skinList } from "./lib/skins/lucy-skin-list";
 
 const API_URL = "https://api.decart.ai/v1/generate/lucy-pro-t2i";

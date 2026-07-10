@@ -6,20 +6,20 @@ import { type ModelDefinition, models } from "@decartai/sdk";
 import { getSkinList } from "@/lib/skins/get-skin-list";
 import { useSkin } from "@/lib/skins/use-skin";
 import type { ViewMode } from "../../lib/recording/types";
+import type { FacingMode } from "./Camera.types";
+import { useCameraOnboarding } from "./hooks/useCameraOnboarding";
+import { useSwitchFacingMode } from "./hooks/useSwitchFacingMode";
+import { useWebRTC } from "./hooks/useWebRTC";
 import { CameraActionButtons } from "./ui/CameraActionButtons";
 import { CameraOnboarding } from "./ui/CameraOnboarding";
 import { ModelSelector } from "./ui/ModelSelector";
 import { StyleCarousel } from "./ui/style-carousel/StyleCarousel";
 import { VideoRenderer } from "./ui/VideoRenderer";
-import type { FacingMode } from "./Camera.types";
-import { useCameraOnboarding } from "./hooks/useCameraOnboarding";
-import { useSwitchFacingMode } from "./hooks/useSwitchFacingMode";
-import { useWebRTC } from "./hooks/useWebRTC";
 
 export default function Camera() {
   const [facingMode, setFacingMode] = useState<FacingMode>("environment");
   const [viewMode, setViewMode] = useState<ViewMode>("transformed");
-  const [model, setModel] = useState<ModelDefinition>(models.realtime("mirage_v2"));
+  const [model, setModel] = useState<ModelDefinition>(models.realtime("lucy-restyle-2"));
 
   const appStateRef = useRef(AppState.currentState);
   const isInitialMount = useRef(true);
@@ -72,8 +72,8 @@ export default function Camera() {
 
   const switchModel = useCallback(
     async (newModel: ModelDefinition) => {
-      if (newModel.name === "lucy_v2v_720p_rt") {
-        await switchFacingMode("user", newModel);
+      if (newModel.name === "lucy-latest" && facingMode !== "user") {
+        setFacingMode("user");
       }
 
       stopAudio();
@@ -84,7 +84,7 @@ export default function Camera() {
 
       setModel(newModel);
     },
-    [stopAudio, cleanupWebRTC, switchFacingMode],
+    [facingMode, stopAudio, cleanupWebRTC],
   );
 
   // Reinitialize WebRTC when model changes (but not on initial mount)
@@ -128,21 +128,21 @@ export default function Camera() {
   }, [viewMode]);
 
   useEffect(() => {
-    if (currentSkin && realtimeClientRef.current) {
-      realtimeClientRef.current.setPrompt(currentSkin.prompt, { enhance: currentSkin.enrich ?? false });
+    if (connectionState === "connected" && currentSkin && realtimeClientRef.current) {
+      void realtimeClientRef.current
+        .setPrompt(currentSkin.prompt, { enhance: currentSkin.enrich ?? false })
+        .catch((error) => {
+          console.error("Error setting prompt:", error);
+        });
     }
-  }, [currentSkin, realtimeClientRef]);
+  }, [connectionState, currentSkin, realtimeClientRef]);
 
   // Handle app state changes
   useEffect(() => {
     const handleAppStateChange = (nextAppState: AppStateStatus) => {
       if (appStateRef.current.match(/inactive|background/) && nextAppState === "active") {
         // App has come to the foreground
-        handleForegroundReconnection().then(() => {
-          if (facingMode === "user") {
-            switchCameraWebRTC("user");
-          }
-        });
+        void handleForegroundReconnection();
       } else if (appStateRef.current === "active" && nextAppState.match(/inactive|background/)) {
         // App has gone to the background
         cleanupWebRTC();
