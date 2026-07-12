@@ -12,9 +12,9 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { StyleSheet } from "react-native-unistyles";
+import { MediaStream, RTCView } from "@livekit/react-native-webrtc";
 import * as Haptics from "expo-haptics";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import { MediaStream, RTCView } from "react-native-webrtc";
 import { Satoshi } from "@/lib/theme/Font";
 import type { ViewMode } from "../../../lib/recording/types";
 import type { FacingMode } from "../Camera.types";

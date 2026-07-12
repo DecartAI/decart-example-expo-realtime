@@ -1,8 +1,7 @@
 import { useCallback, useRef, useState } from "react";
-import { createDecartClient, type ModelDefinition, type RealTimeClient } from "@decartai/sdk";
-import type { MediaStream } from "react-native-webrtc";
+import { createDecartClient, type ModelDefinition, type RealTimeClient, resolveFpsNumber } from "@decartai/sdk";
+import type { MediaStream } from "@livekit/react-native-webrtc";
 import { getMediaStream } from "@/lib/realtime/media-streams";
-import { forceCodecInSDP } from "@/lib/realtime/webrtc-utils";
 import type { FacingMode } from "../Camera.types";
 
 export function useWebRTC({ model, facingMode }: { model: ModelDefinition; facingMode: FacingMode }) {
@@ -24,7 +23,7 @@ export function useWebRTC({ model, facingMode }: { model: ModelDefinition; facin
         });
 
         const originalMediaStream = await getMediaStream(facingMode, {
-          fps: model.fps,
+          fps: resolveFpsNumber(model.fps),
           width: model.width,
           height: model.height,
         });
@@ -41,28 +40,24 @@ export function useWebRTC({ model, facingMode }: { model: ModelDefinition; facin
         setIsConnecting(true);
         setConnectionState("connecting");
 
-        const realtimeClient = await decartClient.realtime.connect(
-          originalMediaStream as unknown as globalThis.MediaStream,
-          {
-            model,
-            onRemoteStream: (stream) => {
+        const realtimeClient = await decartClient.realtime.connect<MediaStream>(originalMediaStream, {
+          model,
+          // Native camera capture uses VP8; `mirror` is browser-only and rejected on
+          // React Native, so the local preview is mirrored in the video view instead.
+          preferredVideoCodec: "vp8",
+          onRemoteStream: (stream) => {
+            if (connectionGeneration !== connectionGenerationRef.current) return;
+
+            setRemoteMediaStream(stream);
+            setIsConnecting(false);
+            setTimeout(() => {
               if (connectionGeneration !== connectionGenerationRef.current) return;
 
-              setRemoteMediaStream(stream as unknown as MediaStream);
-              setIsConnecting(false);
-              setTimeout(() => {
-                if (connectionGeneration !== connectionGenerationRef.current) return;
-
-                // Delay 1s as we wait for the stream to be displayed
-                setConnectionState("connected");
-              }, 1000);
-            },
-            customizeOffer: (offer: RTCSessionDescriptionInit) => {
-              forceCodecInSDP(offer, "VP8");
-            },
-            mirror: facingMode === "user",
+              // Delay 1s as we wait for the stream to be displayed
+              setConnectionState("connected");
+            }, 1000);
           },
-        );
+        });
 
         if (connectionGeneration !== connectionGenerationRef.current) {
           realtimeClient.disconnect();

@@ -53,6 +53,7 @@
           "backgroundColor": "#000000"
         }
       ],
+      "@livekit/react-native-expo-plugin",
       "@config-plugins/react-native-webrtc",
       [
         "expo-camera",

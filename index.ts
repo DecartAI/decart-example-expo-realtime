@@ -1,6 +1,5 @@
 import "react-native-get-random-values";
 import "./unistyles";
-import { registerGlobals } from "react-native-webrtc";
+// Registers LiveKit globals; must run before expo-router/entry is imported.
+import "./livekit-bootstrap";
 import "expo-router/entry";
-
-registerGlobals();
