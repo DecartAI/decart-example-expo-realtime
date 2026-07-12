@@ -1,4 +1,4 @@
-import { mediaDevices } from "react-native-webrtc";
+import { mediaDevices } from "@livekit/react-native-webrtc";
 
 export const getMediaStreamConstraints = (
   facingMode: "user" | "environment",

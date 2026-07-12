@@ -1,6 +1,6 @@
 import { type Dispatch, type SetStateAction, useCallback } from "react";
 import { type ModelDefinition } from "@decartai/sdk";
-import type { MediaStream } from "react-native-webrtc";
+import type { MediaStream } from "@livekit/react-native-webrtc";
 import type { FacingMode } from "../Camera.types";
 
 type UseSwitchFacingModeParams = {
